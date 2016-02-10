@@ -1,78 +1,87 @@
+Задеплоено тут: http://api-quantisk.rhcloud.com/
+
 Веб-сервис поддерживает следующие вызовы:
 
 Все запросы принимают и возвращают данные в формате JSON.
 
-1. /persons
+1. /v1/persons/
 
 	GET: Возвращает список личностей, для которых производится поиск ключевых слов.
 	Возвращает массив:
+
 		[
 			{
-			id: integer
-			name: string
+				"id": integer,
+				"name": string
 			}
 		]
 
 	POST: Добавляет в список новую личность.
 	Принимает:
-		{ name: string }
-	Возвращает объект созданной личности:
-		{
-			id: integer
-			name: string
-		}
 
-2. /persons/{id}
+	{ 
+		"name": string 
+	}
+
+	Возвращает объект созданной личности.
+
+2. /v1/persons/<id>/
 
 	GET: Получение объекта личности с заданным ID.
 	Возвращает:
+
 	{
-		id: integer
-		name: string
+		"id": integer,
+		"name": string
 	}
 
 	PUT: Изменение личности с заданным ID.
 	Принимает:
+
 	{
-		id: integer
-		name: string
+		"id": integer,
+		"name": string
 	}
+
 	Возвращает измененный объект личности.
 
 	DELETE: Удаление объекта личности с заданным ID.
-	Принимает:
-		id: integer
+
 	Возвращает:
 		204
 
-3. /wordpairs
+3. /v1/wordpairs/
 
 	GET: Возвращает список пар ключевых слов, соответствующих каждой личности и расстояние между ними.
 	Возвращает:
+
 	[
 		{
-			id:	integer
-			keyword1:string
-			keyword2:string
-			distance:integer
-			person_id:integer
+			"id": integer,
+			"keyword1": string,
+			"keyword2": string,
+			"distance": integer,
+			"person_id": integer
 		}
 	]
 
 	POST: Добавляет в список новую пару ключевых слов и расстояние.
 	Принимает:
+
 	{
-		keyword1:string
-		keyword2:string
-		distance:integer
-		person_id:integer
+		"keyword1": string,
+		"keyword2": string,
+		"distance": integer,
+		"person_id": integer,
 	}
+
 	Возвращает объект новой пары слов.
 
-4. /wordpairs/{id}
+4. /v1/wordpairs/<id>/
 
 	GET: Возвращает объект пары ключевых слов с заданным ID.
 	Возвращает:
+
 	{
 		id:	integer
 		keyword1:string
@@ -83,6 +92,7 @@
 
 	PUT: Изменение пары ключевых слов.
 	Принимает:
+
 	{
 		id:	integer
 		keyword1:string
@@ -90,133 +100,101 @@
 		distance:integer
 		person_id:integer
 	}
+
 	Возвращает измененный объект пары ключевых слов с заданным ID.
 
 	DELETE: Удаление пары ключевых слов с заданным ID.
-	Принимает:
-		id: integer
+
 	Возвращает:
 		204
 
-5. /rank/{id}
+5. /v1/persons/<person_id>/wordpairs/
+	
+	GET: Возвращает список пар ключевых слов для конкретной личности.
 
-        GET: Возвращает статистику за все время для конкретного сайта.
-
-	Принимает:
-	{
-		site_id: integer
-	}
 	Возвращает:
-	{
-                name: string		
-                rate: integer
-	}
-
-6. /dailyrank/{person_id}
-
-        GET: Возвращает статистику по дням для конкретной личности на конкретном сайте в промежутке между двумя датами.
-
-        Принимает:
-	{
-		person_id: integer
-                site_id: integer
-		start_date: string
-		end_date: string
-	}
-	Возвращает:
-	{
-		date: string
-		rank: integer
-	}
-
-7. /pages
-
-	GET: Список страниц сайта, которые были найдены при анализе сайтов из таблицы Sites.
-	Возвращает массив:
-	[
+		
+	[ 
 		{
-			id: integer
-			url: string
-			site_id: integer
-			found_date_time: string
-			last_scan_date:	string
+			"id": integer,
+			"keyword1": string,
+			"keyword2": string,
+			"distance": integer,
+			"person_id": integer
 		}
 	]
 
-	POST: Добавляет в список новую страницу.
-	Принимает:
-	{
-		url: string
-		site_id: integer
-	}
-	Возвращает объект новой страницы.
+6. /v1/totalrank/<site_id>/
 
-8. /pages/{id}
+    GET: Возвращает статистику за все время для конкретного сайта.
 
-	GET: Возвращает страницу с заданным ID.
 	Возвращает:
-        {
-		id:	integer
-		url: string
-		site_id: integer
-		found_date_time:string
-		last_scan_date:	string
-	}
 
-	PUT: Изменяет страницу с заданным ID.
-	Принимает:
-	{
-		id:	integer
-		url: string
-		site_id: integer
-		found_date_time:string
-		last_scan_date:	string
-	}
-	Возвращает объект измененной страницы.
+	[
+		{	
+	        "rate": integer,
+	        "person_id": integer,
+	        "site_id": integer
+		}
+	]
 
-	DELETE: Удаление страницы с заданным ID.
-	Принимает:
-		id: integer
+7. /v1/dailyrank/?person_id=<person_id>&site_id=<site_id>&start_date=<start_date>&end_date=<end_date>
+
+    GET: Возвращает статистику по дням для конкретной личности на конкретном сайте в промежутке между двумя датами.
+
+    Принимает аргументы в урле. Даты ожидаются в ISO-формате (например: 2005-08-09T18:31:42). Таймзоны пока не работают.
+
 	Возвращает:
-		204
 
-9. /sites 
-
-	GET: Список названий сайтов для анализа на упоминания.
-	Возвращает массив:
 	[
 		{
-			id:integer
-			name:string
+			"rank": integer,
+			"day": string,
+			"site_id": integer,
+			"person_id": integer,
+		}
+	]
+
+8. /v1/sites/ 
+
+	GET: Список названий сайтов для анализа на упоминания.
+	Возвращает:
+
+	[
+		{
+			"id":integer,
+			"name":string
 		}
 	]
 
 	POST: Добавление нового сайта в список.
 	Принимает:
-	{
-		name:string
-	}
-	Возвращает новый объект сайта.
 
-10. /sites/{id}
+	{
+		"name":string
+	}
+
+	Возвращает новsq объект сайта.
+
+9. /v1/sites/<id>/
 
 	GET: Возвращает сайт с заданным ID.
 	Возвращает:
+
 	{
-		id:integer
-		name:string
+		"id":integer,
+		"name":string
 	}
 
 	PUT: Изменение сайта с заданным ID.
 	Принимает:
-	{
-		id:integer
-		name:string
+
+	{ 
+		"name":string 
 	}
+
 	Возвращает измененный объект сайта.
 
 	DELETE: Удаление сайта с заданным ID.
-	Принимает:
-		id: integer
 	Возвращает:
 		204
