@@ -1,15 +1,17 @@
 Задеплоено тут: http://api-quantisk.rhcloud.com/
+
 В базе есть неправдоподобные тестовые данные, портить не жалко.
 
 Примеры запросов:
-http://api-quantisk.rhcloud.com/v1/dailyrank/?site_id=1&person_id=&start_date=2016-02-01&end_date=2016-02-11
-http://api-quantisk.rhcloud.com/v1/totalrank/1/
-http://api-quantisk.rhcloud.com/v1/wordpairs/
-http://api-quantisk.rhcloud.com/v1/persons/
-http://api-quantisk.rhcloud.com/v1/persons/6/
+
+* http://api-quantisk.rhcloud.com/v1/dailyrank/?site_id=1&person_id=&start_date=2016-02-01&end_date=2016-02-11
+* http://api-quantisk.rhcloud.com/v1/totalrank/1/
+* http://api-quantisk.rhcloud.com/v1/wordpairs/
+* http://api-quantisk.rhcloud.com/v1/persons/
+* http://api-quantisk.rhcloud.com/v1/persons/6/
 
 
-Веб-сервис поддерживает следующие вызовы:
+*Веб-сервис поддерживает следующие вызовы:*
 
 Все запросы принимают и возвращают данные в формате JSON.
 
