@@ -1,4 +1,8 @@
-Задеплоено тут: http://api-quantisk.rhcloud.com/
+Задеплоено тут: https://api-quantisk.rhcloud.com/
+
+Просит basic http авторизацию. Логин 'user1' пароль 'qwerty1'.
+
+Например https://user1:qwerty1@api-quantisk.rhcloud.com/v1/persons/
 
 В базе есть неправдоподобные тестовые данные, портить не жалко.
 
